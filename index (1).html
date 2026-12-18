@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>SCHATTENBURG KI</title>
+<style>
+:root{
+  --bg:#07070d;--panel:#0d0d18;--panel2:#121222;--line:#28213d;
+  --text:#f4f1ff;--muted:#a9a2bd;--purple:#8e35ff;--violet:#b58aff;
+  --green:#42df91;--shadow:0 12px 40px #0009
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+.label .short{display:none}
+.only-mobile{display:none}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}
+.app{min-height:100vh;display:flex}
+.sidebar{width:267px;flex-shrink:0;background:#08080f;border-right:1px solid #28213b;padding:20px;display:flex;flex-direction:column;min-height:100vh}
+.brand{height:145px;border-bottom:1px solid #352052;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:26px}
+.brand-mark{font-size:52px;line-height:1;color:#a86aff;text-shadow:0 0 25px #872aff}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:1.5px;text-align:center;line-height:1.05;margin-top:8px}
+.brand-name span{display:block}
+.nav{display:grid;gap:7px}
+.nav button{border:1px solid transparent;background:transparent;text-align:left;padding:13px 12px;border-radius:12px;color:#d1ccdf;display:flex;gap:14px;align-items:center}
+.nav button .ico{width:20px;text-align:center;font-size:20px;color:#c5a5ff}
+.nav button:hover,.nav button.active{background:linear-gradient(100deg,#401477aa,#211235);border-color:#4b2878;color:white;box-shadow:0 0 22px #812dff33}
+.sidebar-promo{margin-top:auto;border:1px solid #50307b;background:linear-gradient(145deg,#161024,#090911);border-radius:15px;padding:20px 12px;text-align:center;box-shadow:0 0 24px #7427d522}
+.promo-icon{font-size:40px;color:#a75cff}.sidebar-promo em{display:block;color:#c59cff;font-size:17px;margin:6px 0}.sidebar-promo small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.profile{display:flex;align-items:center;gap:11px;padding:22px 2px 5px;color:#ddd7ed}
+.profile-badge{width:43px;height:43px;border-radius:50%;background:#6020a7;display:grid;place-items:center;font-weight:800}
+.profile small{display:block;color:var(--muted);font-size:11px}
+.logout{border:0;background:none;color:#bbb3cc;text-align:left;padding:14px 5px}
+.main{flex:1;min-width:0}
+.topbar{height:80px;border-bottom:1px solid #252033;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#090911}
+.top-title{font-size:20px;font-weight:650}.version{font-size:13px;color:var(--muted);margin-left:8px}.pro{background:#5720a1;color:#e4caff;padding:5px 13px;border-radius:18px;font-size:12px;margin-left:10px}
+.top-right{display:flex;align-items:center;gap:24px;color:#d6d0e3}.online{font-size:13px}.online:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);margin-right:9px}
+.top-icon{border:0;background:none;font-size:20px;color:#d4cce3}.studio-select{border:1px solid #49306b;background:#100c1b;border-radius:12px;padding:10px 15px;color:#cdaaff}
+.page{padding:27px 28px 40px;max-width:1800px;margin:auto}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1fr) 264px;gap:20px}
+.hero{min-height:285px;position:relative;overflow:hidden;padding:24px 24px 20px 42px;display:flex;align-items:center;border-radius:16px;background:
+radial-gradient(ellipse at 75% 30%,#7834b977 0,transparent 35%),
+linear-gradient(100deg,#0b0a15 5%,#171025 55%,#090811 100%);border:1px solid #211832}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090811 0%,#090811dd 40%,#09081133 100%);z-index:1}
+.castle-scene{position:absolute;right:5%;top:0;width:54%;height:100%;opacity:.82;background:
+radial-gradient(circle at 75% 27%,#9a70ff 0 7%,#7650b755 8%,transparent 19%),
+linear-gradient(165deg,transparent 45%,#080711 46%),
+linear-gradient(180deg,transparent 45%,#171024 100%)}
+.castle-scene:before{content:"♜";position:absolute;right:26%;top:8%;font-size:150px;line-height:1;color:#090711;text-shadow:0 0 2px #c2a2ff,0 0 22px #8e43ff;transform:scaleX(1.3)}
+.castle-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(170deg,transparent 10%,#080711 11% 32%,transparent 33%),linear-gradient(190deg,transparent 5%,#080711 6% 45%,transparent 46%)}
+.hero-copy{position:relative;z-index:2;max-width:690px}
+.hero-line{position:absolute;left:20px;top:50px;bottom:50px;width:4px;border-radius:5px;background:linear-gradient(#8a35ff,#bd8dff);box-shadow:0 0 18px #922cff}
+.hero h1{font-size:clamp(34px,4vw,58px);line-height:1.08;margin:0 0 13px;letter-spacing:-1px}
+.hero h1 span{display:block;color:#a56aff;text-shadow:0 0 25px #7726ff55}
+.hero p{font-size:19px;color:#ded8ee;margin:0 0 12px}
+.tagline{font-style:italic;color:#c8b9e8;font-size:16px}
+.composer{position:relative;z-index:2;margin-top:26px;display:flex;align-items:center;gap:12px;border:1px solid #8e35ff;border-radius:18px;padding:12px 14px;background:#090811ed;box-shadow:0 0 22px #852aff55;max-width:1000px}
+.composer .spark{font-size:25px;color:#b778ff}
+.composer textarea{flex:1;min-width:0;resize:none;min-height:42px;max-height:140px;border:0;outline:0;background:transparent;color:white;padding:8px}
+.composer textarea::placeholder{color:#9991aa}
+.attach{border:0;background:transparent;color:#cfc3e6;font-size:20px}
+.send{width:52px;height:48px;border:0;border-radius:13px;background:#7424d5;color:white;font-size:23px;box-shadow:0 0 20px #7b26d766}
+.quick-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin:17px 0 22px}
+.quick{min-height:80px;background:linear-gradient(145deg,#12111e,#0b0b13);border:1px solid #28213b;border-radius:14px;padding:12px;display:flex;align-items:center;gap:12px;text-align:left}
+.quick:hover{border-color:#8e35ff;box-shadow:0 0 18px #812dff2e}
+.quick .qico{font-size:27px;color:#a65aff}.quick span:last-child{font-size:13px}.arrow{margin-left:auto;color:#cbb6ee}
+.lower-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:18px}
+.card{background:linear-gradient(145deg,#11111d,#0b0b13);border:1px solid #28213b;border-radius:16px;padding:17px;min-width:0}
+.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;font-weight:650}
+.card-head a{color:#bd8cff;font-size:12px;text-decoration:none}
+.chat-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #201d2b}
+.chat-row:last-child{border-bottom:0}
+.thumb{width:94px;height:54px;border-radius:9px;flex-shrink:0;background:linear-gradient(135deg,#25233b,#60418a);display:grid;place-items:center;font-size:23px;color:#d1b3ff}
+.row-text{min-width:0;flex:1}.row-text strong{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row-text small{color:var(--muted);font-size:11px}
+.more{background:none;border:0;color:#a69bb9}
+.project-image{height:142px;border-radius:12px;background:
+radial-gradient(circle at 80% 18%,#9c7aff 0 3%,transparent 12%),
+linear-gradient(180deg,transparent 30%,#080811 100%),
+linear-gradient(145deg,#111d39,#49316c 48%,#10101b);display:flex;align-items:end;padding:14px;margin-bottom:10px}
+.project-image strong{font-size:16px;text-shadow:0 2px 8px #000}
+.project-meta{display:flex;gap:14px;color:#bdb5ce;font-size:11px;margin:8px 0}
+.progress-line{height:8px;border-radius:10px;background:#211c2c;overflow:hidden;flex:1}.progress-line span{display:block;height:100%;width:68%;background:linear-gradient(90deg,#7624d5,#b26aff);border-radius:10px}
+.progress-row{display:flex;align-items:center;gap:12px;font-size:11px}
+.right-col{display:flex;flex-direction:column;gap:17px}
+.info-card{border:1px solid #623a91;border-radius:16px;background:linear-gradient(145deg,#171025,#090811);padding:20px;box-shadow:0 0 25px #6821a322}
+.info-card h3{margin:0 0 10px;font-size:18px}.premium{color:#d3a6ff;margin-bottom:15px}.benefit{display:flex;gap:10px;align-items:center;margin:12px 0;font-size:12px;color:#d0c9df}.check{color:var(--green);font-size:17px}
+.quote{border-top:1px solid #3a2a4e;margin-top:18px;padding-top:16px;text-align:center;font-style:italic;color:#d6c6ef;font-size:14px}
+.status-card{background:linear-gradient(145deg,#12111f,#0a0912);border:1px solid #28213b;border-radius:15px;padding:17px}
+.status-title{font-weight:650;margin-bottom:14px}.status-title:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green);margin-right:10px;box-shadow:0 0 12px var(--green)}
+.status-row{display:flex;justify-content:space-between;color:#c1b9d1;font-size:12px;margin:9px 0}.status-row b{color:var(--green);font-weight:500}
+.chart{height:48px;margin-top:14px;border-bottom:1px solid #3c275d;position:relative;overflow:hidden}
+.chart svg{width:100%;height:100%}
+.studio-banner{height:142px;border:1px solid #633b92;border-radius:15px;overflow:hidden;padding:18px;background:radial-gradient(circle at 80% 30%,#7d36c7,#201033 50%,#090811);display:flex;flex-direction:column;justify-content:end}
+.studio-banner strong{font-size:18px;line-height:1.1}.studio-banner em{color:#d2a4ff;font-size:13px;margin-top:7px}
+.view{display:none}.view.active{display:block}
+.chat-view{max-width:1050px;margin:25px auto}.chat-log{min-height:55vh;border:1px solid var(--line);border-radius:16px;padding:22px;background:#0d0d16;overflow:auto}
+.message{margin:14px 0;padding:13px 16px;border-radius:13px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:90%}.message.user{margin-left:auto;background:#291743;border:1px solid #59318a}.message.assistant{background:#151421;border:1px solid #29243b}
+.message pre{white-space:pre-wrap;overflow:auto;background:#08080d;padding:12px;border-radius:8px}
+.page-heading{font-size:27px;margin:4px 0 6px}.page-sub{color:var(--muted);margin:0 0 22px}
+.simple-panel{background:#11111d;border:1px solid var(--line);border-radius:15px;padding:20px;margin:12px 0}
+.simple-panel h3{margin-top:0}.field{display:grid;gap:6px;margin:14px 0}.field label{color:#c8bfd8;font-size:13px}.field input,.field textarea,.field select{background:#090911;border:1px solid #38304b;border-radius:9px;padding:11px;color:white;width:100%}
+.primary{border:0;background:#8b35e8;color:white;border-radius:9px;padding:10px 16px;font-weight:650}.secondary{border:1px solid var(--line);background:#1b1926;border-radius:9px;padding:10px 16px}
+.notice{color:var(--muted);font-size:12px}
+@media(max-width:1150px){.dashboard-grid{grid-template-columns:1fr}.right-col{display:grid;grid-template-columns:repeat(3,1fr)}.quick-actions{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:761px) and (max-width:1150px){.sidebar{width:220px}.topbar{padding:0 20px}.page{padding:22px 20px 36px}}
+@media(max-width:760px){
+  body{font-size:14px;padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .app{display:block}
+  .only-mobile{display:block}
+  .sidebar{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;min-height:0;z-index:40;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid #35275a;background:#08080ff2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .brand,.sidebar-promo,.profile,.logout{display:none}
+  .nav{display:flex;width:100%;gap:2px}
+  .nav button{flex:1;min-width:0;flex-direction:column;justify-content:center;gap:3px;padding:7px 2px;border-radius:10px;font-size:10px;text-align:center}
+  .nav button .ico{width:auto;font-size:20px;line-height:1}
+  .nav .label{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .label .full{display:none}.label .short{display:inline}
+  .main{min-width:0}
+  .topbar{position:sticky;top:0;z-index:30;height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;gap:8px}
+  .top-title{font-size:17px}.version,.pro,.studio-select{display:none}
+  .top-right{gap:10px}.online{font-size:0}.online:before{margin-right:0}
+  .page{padding:14px 14px 24px}
+  .dashboard-grid,.lower-grid{grid-template-columns:1fr;gap:14px}
+  .hero{min-height:0;padding:26px 16px 20px 28px;border-radius:14px}
+  .hero-line{left:12px;top:26px;bottom:26px}
+  .hero h1{font-size:30px;letter-spacing:-.5px}
+  .hero p{font-size:15px}.tagline{font-size:14px}
+  .castle-scene{width:90%;right:-30%;opacity:.35}
+  .composer{margin-top:18px;gap:6px;padding:8px 10px;border-radius:16px}
+  .composer .spark{font-size:20px}
+  .composer textarea{font-size:16px;padding:6px}
+  .attach{display:none}
+  .send{width:44px;height:44px;flex-shrink:0}
+  .quick-actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 16px}
+  .quick{min-height:64px;padding:10px;gap:9px}
+  .quick:last-child{grid-column:1/-1}
+  .quick .arrow{display:none}.quick span:last-child{font-size:12.5px}
+  .right-col{grid-template-columns:1fr;gap:14px}
+  .project-image{height:120px}
+  .page-heading{font-size:22px}.page-sub{font-size:13px;margin-bottom:16px}
+  .chat-view{margin:6px auto}
+  .chat-log{min-height:40vh;min-height:40dvh;max-height:calc(100vh - 320px);max-height:calc(100dvh - 320px);padding:14px;border-radius:14px}
+  .message{max-width:94%;padding:11px 13px;font-size:14px}
+  .chat-view .composer{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:5;margin-top:12px}
+  .field input,.field textarea,.field select{font-size:16px}
+  .simple-panel{padding:16px}
+  .primary,.secondary{padding:12px 16px;min-height:44px}
+  .primary.block,.secondary.block{width:100%}
+  .whatsnew-overlay{z-index:60;padding:14px;align-items:flex-end}
+  .whatsnew-box{padding:20px;max-height:80vh;max-height:80dvh;margin-bottom:env(safe-area-inset-bottom)}
+  .whatsnew-box h2{font-size:23px}
+  .whatsnew-actions .primary{width:100%}
+}
+@media(max-width:380px){.hero h1{font-size:26px}.quick-actions{grid-template-columns:1fr}.nav button{font-size:9px}}
+@media(hover:none){.nav button:hover{background:transparent;border-color:transparent;box-shadow:none}.nav button.active{background:linear-gradient(100deg,#401477aa,#211235);border-color:#4b2878}}
+
+.whatsnew-overlay{position:fixed;inset:0;z-index:50;background:#000c;display:none;align-items:center;justify-content:center;padding:20px}
+.whatsnew-overlay.open{display:flex}
+.whatsnew-box{width:min(560px,100%);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#171126,#0b0a12);border:1px solid #7441aa;border-radius:18px;padding:27px;box-shadow:0 20px 90px #6e22b755}
+.whatsnew-kicker{font-size:11px;letter-spacing:2px;color:#c39aff;text-transform:uppercase;font-weight:800}
+.whatsnew-box h2{font-size:28px;margin:7px 0}
+.whatsnew-box p{color:#aaa2bd}
+.whatsnew-box ul{padding:0;list-style:none}
+.whatsnew-box li{padding:11px 12px 11px 35px;margin:8px 0;background:#171421;border:1px solid #302640;border-radius:10px;position:relative}
+.whatsnew-box li:before{content:"✓";position:absolute;left:13px;color:#42df91;font-weight:800}
+.whatsnew-actions{text-align:right;margin-top:20px}
+
+</style>
+</head>
+<body>
+
+<div class="whatsnew-overlay" id="whatsNewOverlay" role="dialog" aria-modal="true" aria-labelledby="whatsNewHeading">
+  <div class="whatsnew-box">
+    <div class="whatsnew-kicker">Versionshinweise · Version 2.0</div>
+    <h2 id="whatsNewHeading">What's new?</h2>
+    <p>Das ist neu bei SCHATTENBURG KI:</p>
+    <ul>
+      <li>Neues Studio-Dashboard im violett-schwarzen SCHATTENBURG-Design.</li>
+      <li>Startseite mit Schnellzugriffen für Filmprojekte, Drehbücher und kreative Arbeit.</li>
+      <li>Eigener Bereich für Unterhaltungen mit dem KI-Assistenten.</li>
+      <li>Projektübersicht zum lokalen Anlegen eigener Projekte.</li>
+      <li>Wissensdatenbank für lokale Produktionsnotizen.</li>
+      <li>Einstellungen für OpenRouter-API-Key und Modell.</li>
+      <li>Chatverläufe, Projekte und Notizen werden in diesem Browser gespeichert.</li>
+    </ul>
+    <div class="whatsnew-actions"><button class="primary" id="closeWhatsNew">Alles klar</button></div>
+  </div>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">♜</div><div class="brand-name">SCHATTENBURG<span>STUDIOS</span></div></div>
+  <nav class="nav">
+    <button class="active" data-view="home"><span class="ico">⌂</span><span class="label"><span class="full">Startseite</span><span class="short">Start</span></span></button>
+    <button data-view="chat"><span class="ico">☷</span><span class="label"><span class="full">Neue Unterhaltung</span><span class="short">Chat</span></span></button>
+    <button data-view="projects"><span class="ico">▱</span><span class="label"><span class="full">Projekte</span><span class="short">Projekte</span></span></button>
+    <button data-view="knowledge"><span class="ico">⬡</span><span class="label"><span class="full">Wissensdatenbank</span><span class="short">Wissen</span></span></button>
+    <button data-view="settings"><span class="ico">⚙</span><span class="label"><span class="full">Einstellungen</span><span class="short">Optionen</span></span></button>
+    <button data-view="about"><span class="ico">ⓘ</span><span class="label"><span class="full">Über Schattenburg KI</span><span class="short">Info</span></span></button>
+  </nav>
+  <div class="sidebar-promo"><div class="promo-icon">▣</div><em>Stories after dark.</em><small>— SCHATTENBURG STUDIOS —</small></div>
+  <div class="profile"><div class="profile-badge">SS</div><div>Schattenburg Studios<small>Studio-Arbeitsbereich</small></div><span>♛</span></div>
+  <button class="logout" id="clearLocal"><span>⇥ &nbsp; Lokale Daten zurücksetzen</span></button>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div><span class="top-title" id="topTitle">Schattenburg KI</span><span class="version">v2.0</span><span class="pro">Studio</span></div>
+  <div class="top-right"><span class="online" id="systemStatus">System bereit</span><button class="top-icon" title="Hinweise">♧</button><button class="top-icon" id="themeBtn" title="Darstellung wechseln">☼</button><button class="studio-select">Schattenburg Studios ﹀</button></div>
+</header>
+
+<section class="view active" id="homeView">
+<div class="page">
+<div class="dashboard-grid">
+<div class="left-col">
+<section class="hero">
+  <div class="castle-scene"></div><div class="hero-line"></div>
+  <div class="hero-copy">
+    <h1>Willkommen bei<span>Schattenburg KI</span></h1>
+    <p>Der sachliche und kreative KI-Assistent von Schattenburg Studios.</p>
+    <div class="tagline">Fragen. Planen. Erschaffen.</div>
+    <div class="composer"><span class="spark">✣</span><textarea id="homePrompt" rows="1" placeholder="Stelle deine Frage oder beschreibe dein Projekt..."></textarea><button class="attach" title="Datei anhängen">♧</button><button class="attach" title="Bildfunktion (noch nicht verbunden)">▧</button><button class="send" id="homeSend">➤</button></div>
+  </div>
+</section>
+<div class="quick-actions">
+  <button class="quick" data-prompt="Hilf mir, ein Filmprojekt zu planen."><span class="qico">▣</span><span>Filmprojekt<br>planen</span><span class="arrow">→</span></button>
+  <button class="quick" data-prompt="Hilf mir, ein Drehbuch zu verbessern."><span class="qico">▷</span><span>Drehbuch<br>verbessern</span><span class="arrow">→</span></button>
+  <button class="quick" data-prompt="Gib mir Ideen für den Filmschnitt."><span class="qico">▤</span><span>Schnitt-Ideen<br>sammeln</span><span class="arrow">→</span></button>
+  <button class="quick" data-prompt="Entwickle mit mir kreative Ideen für Schattenburg Studios."><span class="qico">♧</span><span>Kreative Ideen<br>entwickeln</span><span class="arrow">→</span></button>
+  <button class="quick" data-prompt="Hilf mir bei Code und technischen Tools."><span class="qico">&lt;/&gt;</span><span>Code &amp; Tools<br>nutzen</span><span class="arrow">→</span></button>
+</div>
+<div class="lower-grid">
+  <section class="card"><div class="card-head"><span>◷ &nbsp; Letzte Chats</span><a href="#" data-goto="chat">Alle anzeigen →</a></div><div id="recentChats"><div class="notice">Deine letzten Unterhaltungen erscheinen hier.</div></div></section>
+  <section class="card"><div class="card-head"><span>☆ &nbsp; Deine Projekte</span><a href="#" data-goto="projects">Alle Projekte →</a></div>
+    <div class="project-image"><strong>Weihnachtsfilm 2027</strong></div><div class="project-meta"><span>◷ 30 Min.</span><span>♙ Teamprojekt</span><span>Beispielkarte</span></div><div class="progress-row"><div class="progress-line"><span></span></div><b>—</b></div>
+    <p class="notice">Projektübersicht als Platzhalter – Status und Fortschritt bitte in Projekte pflegen.</p>
+  </section>
+</div>
+</div>
+<aside class="right-col">
+  <section class="info-card"><h3>Schattenburg KI</h3><div class="premium">✦ &nbsp; Studio-Assistent</div>
+    <div class="benefit"><span class="check">✓</span> Unterstützung bei Filmprojekten</div>
+    <div class="benefit"><span class="check">✓</span> Drehbuch- und Ideenentwicklung</div>
+    <div class="benefit"><span class="check">✓</span> Produktionsorganisation</div>
+    <div class="benefit"><span class="check">✓</span> Code- und Tool-Unterstützung</div>
+    <div class="quote">„Gemeinsam Großes erschaffen.“<br><small>– Schattenburg Studios</small></div>
+  </section>
+  <section class="status-card"><div class="status-title">System-Status</div><div class="status-row"><span>KI-Verbindung:</span><b id="apiStatus">Nicht geprüft</b></div><div class="status-row"><span>Speicherung:</span><b>Browser lokal</b></div><div class="status-row"><span>Unterhaltungen:</span><b id="chatCount">0</b></div><div class="chart"><svg viewBox="0 0 300 55" preserveAspectRatio="none"><path d="M0 42 C20 15 30 55 55 35 S90 15 110 37 S145 47 165 26 S195 12 215 34 S250 50 270 20 S290 15 300 25" fill="none" stroke="#8c45e9" stroke-width="2"/></svg></div></section>
+  <section class="studio-banner"><strong>SCHATTENBURG<br>STUDIOS</strong><em>Mehr als ein Studio.</em></section>
+</aside>
+</div>
+</div>
+</section>
+
+<section class="view" id="chatView"><div class="page"><div class="chat-view"><h1 class="page-heading">Unterhaltung</h1><p class="page-sub">Arbeite mit Schattenburg KI an deinen Film- und Kreativprojekten.</p><div class="chat-log" id="chatLog"><div class="notice">Wähle eine Frage oder starte eine neue Unterhaltung.</div></div><div class="composer"><span class="spark">✣</span><textarea id="chatPrompt" rows="1" placeholder="Nachricht an Schattenburg KI ..."></textarea><button class="send" id="chatSend">➤</button></div></div></div></section>
+
+<section class="view" id="projectsView"><div class="page"><h1 class="page-heading">Projekte</h1><p class="page-sub">Verwalte deine Film- und Kreativprojekte in diesem Browser.</p><div class="simple-panel"><h3>Projekt hinzufügen</h3><div class="field"><label>Projektname</label><input id="projectName" placeholder="z. B. Weihnachtsfilm 2027"></div><div class="field"><label>Beschreibung</label><input id="projectDesc" placeholder="Kurze Projektbeschreibung"></div><button class="primary" id="addProject">Projekt speichern</button></div><div id="projectList"></div></div></section>
+
+<section class="view" id="knowledgeView"><div class="page"><h1 class="page-heading">Wissensdatenbank</h1><p class="page-sub">Hinterlege Notizen, die du in diesem Browser für deine Arbeit sammeln möchtest.</p><div class="simple-panel"><div class="field"><label>Neue Notiz</label><textarea id="knowledgeText" rows="4" placeholder="Information, Produktionsnotiz oder Vorgabe ..."></textarea></div><button class="primary" id="saveKnowledge">Notiz speichern</button></div><div id="knowledgeList"></div><p class="notice">Hinweis: Diese Notizen werden lokal gespeichert und derzeit nicht automatisch an das KI-Modell übermittelt.</p></div></section>
+
+<section class="view" id="settingsView"><div class="page"><h1 class="page-heading">Einstellungen</h1><p class="page-sub">Verbindung und Darstellung konfigurieren.</p><div class="simple-panel"><h3>OpenRouter-Verbindung</h3><div class="field"><label>API-Key</label><input id="apiKey" type="password" placeholder="sk-or-v1-..." autocomplete="off"></div><div class="field"><label>Modell</label><input id="model" value="openai/gpt-4.1-nano"></div><button class="primary" id="saveSettings">Einstellungen speichern</button><p class="notice" id="settingsStatus">Der API-Key wird lokal in diesem Browser gespeichert. Für eine öffentliche Website sollte der Schlüssel über einen sicheren Backend-Server laufen.</p></div><div class="simple-panel only-mobile"><h3>Daten</h3><button class="secondary block" id="clearLocal2">Lokale Daten zurücksetzen</button></div></div></section>
+
+<section class="view" id="aboutView"><div class="page"><h1 class="page-heading">Über Schattenburg KI</h1><p class="page-sub">Der sachliche und kreative KI-Assistent von SCHATTENBURG STUDIOS.</p><div class="simple-panel"><h3>Stories after dark.</h3><p>Schattenburg KI unterstützt die Entwicklung, Planung und Umsetzung von Film-, Medien- und Kreativprojekten.</p><p class="notice">Schattenburg KI ist ein Assistenzwerkzeug. Verfügbarkeit und Antworten hängen unter anderem vom gewählten Modell und der API-Verbindung ab.</p></div></div></section>
+</main>
+</div>
+
+<script>
+const STORE="schattenburg_dashboard_v2";
+const DEFAULT_MODEL="openai/gpt-4.1-nano";
+const SYSTEM_PROMPT=`Du bist Schattenburg KI, der sachliche und kreative KI-Assistent von SCHATTENBURG STUDIOS.
+Du unterstützt bei Filmproduktion, Drehbuchentwicklung, Schauspiel und Casting, Regie, Produktionsorganisation, Videoschnitt, Postproduktion, Effekten, Farbkorrektur, Sounddesign, Filmmusik, Animation und digitalen Kreativprojekten.
+Antworte standardmäßig auf Deutsch, präzise und verständlich. Erfinde keine Unternehmensdaten, Projekte, Teammitglieder oder Fakten. Wenn dir Informationen fehlen, sage das klar. Behaupte niemals, auf interne Dateien oder Systeme zugreifen zu können, sofern sie nicht tatsächlich angebunden wurden.`;
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||{apiKey:"",model:DEFAULT_MODEL,chats:[],projects:[],knowledge:[]}}catch{return{apiKey:"",model:DEFAULT_MODEL,chats:[],projects:[],knowledge:[]}}}
+let state=load(),activeChat=null,busy=false;
+function save(){localStorage.setItem(STORE,JSON.stringify(state));}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showView(name){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(name+"View").classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===name));const titles={home:"Schattenburg KI",chat:"Neue Unterhaltung",projects:"Projekte",knowledge:"Wissensdatenbank",settings:"Einstellungen",about:"Über Schattenburg KI"};document.getElementById("topTitle").textContent=titles[name]||"Schattenburg KI";if(name==="chat")renderChat();window.scrollTo(0,0);if(name==="projects")renderProjects();if(name==="knowledge")renderKnowledge();}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+document.querySelectorAll("[data-goto]").forEach(a=>a.onclick=e=>{e.preventDefault();showView(a.dataset.goto)});
+function newChat(){const c={id:id(),title:"Neue Unterhaltung",messages:[],time:Date.now()};state.chats.unshift(c);activeChat=c.id;save();showView("chat");renderRecent();}
+function getChat(){return state.chats.find(c=>c.id===activeChat)}
+function renderRecent(){const el=document.getElementById("recentChats");el.innerHTML="";if(!state.chats.length){el.innerHTML='<div class="notice">Noch keine Unterhaltungen vorhanden.</div>'}state.chats.slice(0,4).forEach(c=>{const row=document.createElement("div");row.className="chat-row";row.innerHTML='<div class="thumb">▣</div><div class="row-text"><strong>'+escapeHTML(c.title)+'</strong><small>'+new Date(c.time).toLocaleString("de-DE")+'</small></div><button class="more" title="Öffnen">···</button>';row.querySelector("button").onclick=()=>{activeChat=c.id;showView("chat")};el.append(row)});document.getElementById("chatCount").textContent=state.chats.length;}
+function renderChat(){const log=document.getElementById("chatLog");const c=getChat();log.innerHTML="";if(!c){log.innerHTML='<div class="notice">Noch keine Unterhaltung geöffnet. Sende eine Nachricht, um zu beginnen.</div>';return}c.messages.forEach(m=>{const d=document.createElement("div");d.className="message "+m.role;d.textContent=m.content;log.append(d)});log.scrollTop=log.scrollHeight;}
+async function send(textValue){const text=textValue.trim();if(!text||busy)return;if(!state.apiKey){showView("settings");document.getElementById("settingsStatus").textContent="Bitte zuerst einen OpenRouter-API-Key eintragen.";return}if(!getChat()){const c={id:id(),title:text.slice(0,38),messages:[],time:Date.now()};state.chats.unshift(c);activeChat=c.id}const c=getChat();if(!c.messages.length)c.title=text.slice(0,38);c.messages.push({role:"user",content:text});save();document.getElementById("homePrompt").value="";document.getElementById("chatPrompt").value="";showView("chat");renderChat();busy=true;document.getElementById("systemStatus").textContent="KI arbeitet";document.getElementById("apiStatus").textContent="Verbindung läuft";try{const res=await fetch("https://openrouter.ai/api/v1/chat/completions",{method:"POST",headers:{"Authorization":"Bearer "+state.apiKey,"Content-Type":"application/json","HTTP-Referer":location.origin,"X-Title":"Schattenburg KI"},body:JSON.stringify({model:state.model||DEFAULT_MODEL,messages:[{role:"system",content:SYSTEM_PROMPT},...c.messages],temperature:.5,max_tokens:1800})});if(!res.ok)throw new Error("OpenRouter-Fehler "+res.status+": "+(await res.text()).slice(0,250));const data=await res.json();const answer=data.choices?.[0]?.message?.content;if(!answer)throw new Error("Das Modell hat keine Textantwort zurückgegeben.");c.messages.push({role:"assistant",content:answer});document.getElementById("apiStatus").textContent="Verbunden"}catch(e){c.messages.push({role:"assistant",content:"Fehler: "+e.message});document.getElementById("apiStatus").textContent="Fehler"}finally{busy=false;document.getElementById("systemStatus").textContent="System bereit";save();renderChat();renderRecent();}}
+document.getElementById("homeSend").onclick=()=>send(document.getElementById("homePrompt").value);
+document.getElementById("chatSend").onclick=()=>send(document.getElementById("chatPrompt").value);
+["homePrompt","chatPrompt"].forEach(idName=>document.getElementById(idName).addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send(e.target.value)}}));
+document.querySelectorAll(".quick").forEach(b=>b.onclick=()=>{document.getElementById("homePrompt").value=b.dataset.prompt;document.getElementById("homePrompt").focus()});
+document.getElementById("saveSettings").onclick=()=>{state.apiKey=document.getElementById("apiKey").value.trim();state.model=document.getElementById("model").value.trim()||DEFAULT_MODEL;save();document.getElementById("settingsStatus").textContent="Einstellungen wurden lokal gespeichert.";document.getElementById("apiStatus").textContent=state.apiKey?"API-Key hinterlegt":"Nicht eingerichtet"};
+function renderProjects(){const el=document.getElementById("projectList");el.innerHTML="";state.projects.forEach(p=>{const d=document.createElement("div");d.className="simple-panel";d.innerHTML="<h3>"+escapeHTML(p.name)+"</h3><p>"+escapeHTML(p.desc||"Keine Beschreibung")+"</p>";el.append(d)})}
+document.getElementById("addProject").onclick=()=>{const name=document.getElementById("projectName").value.trim();if(!name)return;state.projects.push({name,desc:document.getElementById("projectDesc").value.trim()});save();document.getElementById("projectName").value="";document.getElementById("projectDesc").value="";renderProjects()};
+function renderKnowledge(){const el=document.getElementById("knowledgeList");el.innerHTML="";state.knowledge.forEach((k,i)=>{const d=document.createElement("div");d.className="simple-panel";d.textContent=k;el.append(d)})}
+document.getElementById("saveKnowledge").onclick=()=>{const t=document.getElementById("knowledgeText").value.trim();if(!t)return;state.knowledge.unshift(t);save();document.getElementById("knowledgeText").value="";renderKnowledge()};
+function resetLocal(){if(confirm("Alle lokal gespeicherten Chats, Projekte, Notizen und Einstellungen löschen?")){localStorage.removeItem(STORE);location.reload()}}
+document.getElementById("clearLocal").onclick=resetLocal;document.getElementById("clearLocal2").onclick=resetLocal;
+document.getElementById("themeBtn").onclick=()=>document.body.classList.toggle("light");
+document.getElementById("apiStatus").textContent=state.apiKey?"API-Key hinterlegt":"Nicht eingerichtet";
+document.getElementById("apiKey").value=state.apiKey;document.getElementById("model").value=state.model||DEFAULT_MODEL;
+renderRecent();
+
+/* Automatische Geräteerkennung: Handy/Tablet-Hochformat = mobile, sonst desktop */
+const mobileQuery=window.matchMedia("(max-width:760px)");
+function applyDevice(){
+  const mobile=mobileQuery.matches;
+  document.documentElement.dataset.device=mobile?"mobile":"desktop";
+  document.body.classList.toggle("is-mobile",mobile);
+}
+applyDevice();
+(mobileQuery.addEventListener?mobileQuery.addEventListener("change",applyDevice):mobileQuery.addListener(applyDevice));
+
+const WHATS_NEW_BUILD = "2.0.0";
+const whatsNewOverlay = document.getElementById("whatsNewOverlay");
+function closeWhatsNew(){
+  whatsNewOverlay.classList.remove("open");
+  localStorage.setItem("schattenburg_ki_whatsnew_seen", WHATS_NEW_BUILD);
+}
+document.getElementById("closeWhatsNew").onclick = closeWhatsNew;
+whatsNewOverlay.addEventListener("click", e => {
+  if(e.target === whatsNewOverlay) closeWhatsNew();
+});
+if(localStorage.getItem("schattenburg_ki_whatsnew_seen") !== WHATS_NEW_BUILD){
+  whatsNewOverlay.classList.add("open");
+}
+
+</script>
+</body>
+</html>
